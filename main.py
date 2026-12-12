@@ -1,8 +1,8 @@
-import bisect,glob
-f=glob.glob('/input/*')[0]
-v=map(int,open(f).read().split())
-w=open(f'/output/{f[7:-3]}.out','w')
-for _ in[0]*next(v):
- d=[]
- for _ in[0]*next(v):x=next(v);d[bisect.bisect_left(d,x):bisect.bisect_left(d,x)+1]=x,
- print(len(d),file=w)
+import glob,bisect
+f,=glob.glob('/input/*')
+a=map(int,open(f).read().split()[1:])
+w=open('/output'+f[6:-2]+'out','w')
+for n in a:
+ t=[]
+ while n:n-=1;x=next(a);t[(i:=bisect.bisect(t,x-1)):i+1]=x,
+ print(len(t),file=w)
